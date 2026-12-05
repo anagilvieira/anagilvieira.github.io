@@ -30,20 +30,22 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
-nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:12px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 24px;padding:12px max(5vw,16px)}
 nav b{font-family:Spectral,serif;font-size:20px;font-weight:600}
 nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
 nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:10px 0;display:inline-block}
 nav a:hover,nav a:focus-visible{color:var(--hx);text-decoration:underline}
 </style>
-<nav><div class="wrap" style="justify-content:flex-end"><ul>
+<nav><div class="wrap"><ul>
 <li><a href="#news">News</a></li><li><a href="#publications">Publications</a></li></ul></div></nav>
 
 <style>
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:clamp(24px,6vw,80px);align-items:start;padding-block:clamp(8px,3vw,32px)}
+.hero .wrap{display:block;padding-block:clamp(8px,3vw,32px)}
 .hero h1{font-size:clamp(40px,6vw,60px);margin:6px 0 14px}
 .role{font-size:18px;color:var(--mute);margin:0}
-.bio{font-size:17px;max-width:68ch;margin:22px 0 14px}.bio p{margin:0 0 12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,4vw,56px);align-items:stretch;margin:26px 0 18px}
+.bio{font-size:17px;text-align:justify}.bio p{margin:0 0 12px}.bio p:last-child{margin-bottom:0}
+.pic{position:relative;min-height:320px}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;border-radius:10px;display:block}
 .talk{font-size:17px;max-width:64ch;margin:0 0 24px;color:var(--mute)}
 .links{display:flex;flex-wrap:wrap;gap:10px}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--hx);color:var(--hx);text-decoration:none;font-weight:500;font-size:15px}
@@ -53,7 +55,7 @@ nav a:hover,nav a:focus-visible{color:var(--hx);text-decoration:underline}
 .links a:focus-visible{outline:3px solid var(--dab);outline-offset:2px}
 .sup{font-size:16px;margin-top:4px}
 .photo{width:260px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;background:var(--soft);justify-self:end;display:block}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.photo{order:-1;width:160px;justify-self:start}}
+@media(max-width:760px){.row{grid-template-columns:1fr}.pic{order:-1;width:220px;aspect-ratio:3/4;min-height:0}.bio{text-align:left}}
 </style>
 <header class="band hero"><div class="wrap">
 <div>
@@ -61,10 +63,13 @@ nav a:hover,nav a:focus-visible{color:var(--hx);text-decoration:underline}
 <h1>Ana Beatriz Vieira</h1>
 <p class="role">Instituto Superior Técnico, Universidade de Lisboa · INESC-ID</p>
 <p class="role sup">Supervised by <a href="https://web.tecnico.ulisboa.pt/arlindo.oliveira/">Prof. Arlindo Oliveira</a> and <a href="https://inesctec.pt/pt-PT/pessoas/jaime-cardoso">Prof. Jaime Cardoso</a></p>
+<div class="row">
 <div class="bio">
 <p>My research is in computational pathology, which aims to improve diagnostic accuracy by automating key steps in the analysis of histological images. My PhD addresses two critical challenges in this domain: quality control and the detection of biomarker-associated cells.</p>
 <p>The first part develops supervised deep learning methods for quality control, automatically counting specimen fragments and detecting artifacts on histological slides, reducing the variability and effort associated with manual assessment. The second part focuses on computing the Ki67 proliferation index, a key prognostic biomarker in breast cancer, in immunohistochemical images. To this end, I investigate unsupervised and semi-supervised approaches, as well as vision-language models, that reduce or remove the need for annotated training data, enabling cell-level detection and classification.</p>
 <p>I worked with IMP Diagnostics and the Netherlands Cancer Institute, and my PhD is funded by an FCT doctoral fellowship.</p>
+</div>
+<div class="pic"><img src="photo_full.jpg" alt="Photo of Ana Beatriz Vieira" width="700" height="940"></div>
 </div>
 <p class="talk">Feel free to get in touch about computational pathology or possible collaborations.</p>
 <div class="links">
@@ -72,7 +77,7 @@ nav a:hover,nav a:focus-visible{color:var(--hx);text-decoration:underline}
 <a href="https://scholar.google.com/citations?user=LvDfQLoAAAAJ"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>Google Scholar</a><a href="https://github.com/anagilvieira"><i class="fa-brands fa-github"></i>GitHub</a><a href="https://www.linkedin.com/in/anabeatrizvieira/"><i class="fa-brands fa-linkedin"></i>LinkedIn</a>
 </div>
 </div>
-<img class="photo" src="photo.jpg" alt="Portrait of Ana Beatriz Vieira" width="600" height="600">
+
 </div></header>
 
 <style>
